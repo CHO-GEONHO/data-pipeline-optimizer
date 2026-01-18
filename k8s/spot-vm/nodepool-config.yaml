@@ -1,0 +1,20 @@
+# GKE Spot VM NodePool Configuration
+apiVersion: container.cnrm.cloud.google.com/v1beta1
+kind: ContainerNodePool
+metadata:
+  name: spot-cronjob-pool
+spec:
+  autoscaling:
+    minNodeCount: 0
+    maxNodeCount: 20
+  initialNodeCount: 0
+  nodeConfig:
+    machineType: e2-standard-8
+    diskSizeGb: 100
+    spot: true
+    labels:
+      workload: spot-jobs
+    taints:
+    - key: "cloud.google.com/gke-spot"
+      value: "true"
+      effect: "NoSchedule"

@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: redis-sync
+  namespace: data-pipeline
+spec:
+  schedule: "0 19 * * *"  # 19:00 KST daily
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: sync
+            image: myregistry/redis-sync:latest
+            env:
+            - name: MYSQL_HOST
+              value: "maindb.example.com"
+            - name: REDIS_HOST
+              value: "redis-master"
+            - name: SYNC_TABLES
+              value: "table1,table2,table3,table4,table5,table6,table7,table8,table9"
+            resources:
+              requests:
+                memory: "1Gi"
+                cpu: "500m"
+              limits:
+                memory: "2Gi"
+                cpu: "1000m"
